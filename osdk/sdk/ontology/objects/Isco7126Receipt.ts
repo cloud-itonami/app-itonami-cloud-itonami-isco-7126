@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RobotDispatch } from './RobotDispatch.js';
+import type { Isco7126SchemeEntry } from './Isco7126SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PressureDiagnostic {
+export namespace Isco7126Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'holdTimeSeconds'
-    | 'measuredAt'
-    | 'pipeSegmentId'
-    | 'pressureDrop'
-    | 'result'
-    | 'testPressure'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly robotDispatch: $SingleLinkAccessor<RobotDispatch>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco7126SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,12 +58,6 @@ export namespace PressureDiagnostic {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -69,39 +70,39 @@ export namespace PressureDiagnostic {
     /**
      *   property status: active
      *
-     *   display name: 'HoldTimeSeconds'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly holdTimeSeconds: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasuredAt'
+     *   display name: 'ReceiptId'
      */
-    readonly measuredAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PipeSegmentId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly pipeSegmentId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PressureDrop'
+     *   display name: 'RootCid'
      */
-    readonly pressureDrop: $PropType['double'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Result'
+     *   display name: 'SchemeEntryId'
      */
-    readonly result: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TestPressure'
+     *   display name: 'StorageBackend'
      */
-    readonly testPressure: $PropType['double'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace PressureDiagnostic {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PressureDiagnostic, PressureDiagnostic.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7126Receipt, Isco7126Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PressureDiagnostic.Props = keyof PressureDiagnostic.Props,
-  > = $Osdk.Instance<PressureDiagnostic, OPTIONS, K>;
+    K extends keyof Isco7126Receipt.Props = keyof Isco7126Receipt.Props,
+  > = $Osdk.Instance<Isco7126Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PressureDiagnostic.Props = keyof PressureDiagnostic.Props,
+    K extends keyof Isco7126Receipt.Props = keyof Isco7126Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PressureDiagnostic extends $ObjectTypeDefinition {
+export interface Isco7126Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PressureDiagnostic';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco7126Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PressureDiagnostic.ObjectSet;
-    props: PressureDiagnostic.Props;
-    linksType: PressureDiagnostic.Links;
-    strictProps: PressureDiagnostic.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PressureDiagnostic';
-    description: 'A recorded pressure-test or leak-detection result from a robot mission, including measurements and pass/fail determination.';
-    displayName: 'Pressure Diagnostic';
+    objectSet: Isco7126Receipt.ObjectSet;
+    props: Isco7126Receipt.Props;
+    linksType: Isco7126Receipt.Links;
+    strictProps: Isco7126Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco7126Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-7126.';
+    displayName: 'ISCO-7126 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,24 @@ export interface PressureDiagnostic extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      robotDispatch: $ObjectMetadata.Link<RobotDispatch, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco7126SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,12 +193,6 @@ export interface PressureDiagnostic extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -198,39 +205,39 @@ export interface PressureDiagnostic extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HoldTimeSeconds'
+       *   display name: 'OntologyVerificationState'
        */
-      holdTimeSeconds: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasuredAt'
+       *   display name: 'ReceiptId'
        */
-      measuredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PipeSegmentId'
+       *   display name: 'RepositoryAnchorId'
        */
-      pipeSegmentId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PressureDrop'
+       *   display name: 'RootCid'
        */
-      pressureDrop: $PropertyDef<'double', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Result'
+       *   display name: 'SchemeEntryId'
        */
-      result: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TestPressure'
+       *   display name: 'StorageBackend'
        */
-      testPressure: $PropertyDef<'double', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface PressureDiagnostic extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PressureDiagnostic';
+    rid: 'ri.Isco7126Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PressureDiagnostic = {
+export const Isco7126Receipt = {
   type: 'object',
-  apiName: 'PressureDiagnostic',
+  apiName: 'Isco7126Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PressureDiagnostic',
+    rid: 'ri.Isco7126Receipt',
   },
-} satisfies PressureDiagnostic & { internalDoNotUseMetadata: { rid: string } } as PressureDiagnostic;
+} satisfies Isco7126Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco7126Receipt;

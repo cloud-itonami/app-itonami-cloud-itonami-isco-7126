@@ -1,6 +1,6 @@
-export { GovernorGate } from './objects/GovernorGate.js';
-export { PressureDiagnostic } from './objects/PressureDiagnostic.js';
-export { RobotDispatch } from './objects/RobotDispatch.js';
-export { SafetySignOff } from './objects/SafetySignOff.js';
-export { ServiceRecord } from './objects/ServiceRecord.js';
-export { WorkOrder } from './objects/WorkOrder.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco7126ConceptNode } from './objects/Isco7126ConceptNode.js';
+export { Isco7126CrosswalkEdge } from './objects/Isco7126CrosswalkEdge.js';
+export { Isco7126Receipt } from './objects/Isco7126Receipt.js';
+export { Isco7126SchemeEntry } from './objects/Isco7126SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
